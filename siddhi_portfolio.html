@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhi Wadkar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1714;
+    --warm: #C8A97E;
+    --accent: #8B5E3C;
+    --muted: #7A7268;
+    --light: #EDE8DF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(26,23,20,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 6rem 3rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-tag {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-bio {
+    font-size: 1rem; color: var(--muted); max-width: 42ch; margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--ink); color: var(--cream);
+    padding: 0.85rem 2rem; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--accent); }
+  .hero-cta::after { content: '→'; }
+
+  .hero-right {
+    background: var(--light);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 4rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'SW';
+    font-family: 'Playfair Display', serif;
+    font-size: 22rem; font-weight: 700;
+    color: rgba(200,169,126,0.12);
+    position: absolute; top: -2rem; right: -2rem;
+    line-height: 1; pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    position: relative; z-index: 1;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--accent); display: block; line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.25rem; }
+
+  .contact-strip {
+    background: var(--ink); color: var(--cream);
+    display: flex; gap: 3rem; padding: 1rem 4rem;
+    font-size: 0.8rem; letter-spacing: 0.05em;
+  }
+  .contact-strip a { color: var(--warm); text-decoration: none; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 3rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.15; margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--light); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-group {}
+  .skill-group-title {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(26,23,20,0.1);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.8rem; padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(26,23,20,0.2);
+    color: var(--ink); letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--cream); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 2rem; padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(26,23,20,0.08);
+  }
+  .exp-item:first-child { border-top: 1px solid rgba(26,23,20,0.08); }
+  .exp-date { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; padding-top: 0.15rem; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .exp-company { font-size: 0.82rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .exp-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+
+  /* EDUCATION */
+  #education { background: var(--ink); color: var(--cream); }
+  #education .section-label { color: var(--warm); }
+  #education .section-label::before { background: var(--warm); }
+  #education .section-title { color: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .edu-card {
+    padding: 2rem; border: 1px solid rgba(255,255,255,0.1);
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--warm); }
+  .edu-year { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--warm); text-transform: uppercase; margin-bottom: 1rem; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; line-height: 1.3; }
+  .edu-school { font-size: 0.82rem; color: rgba(245,240,232,0.5); margin-bottom: 0.5rem; }
+  .edu-grade { font-size: 0.78rem; color: var(--warm); }
+
+  /* ABOUT / EXTRA */
+  #about { background: var(--light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { font-size: 1rem; color: var(--muted); line-height: 1.9; }
+  .about-extras {}
+  .extra-item { margin-bottom: 2rem; }
+  .extra-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .extra-value { font-size: 0.92rem; color: var(--ink); }
+
+  /* CONTACT */
+  #contact { background: var(--cream); text-align: center; }
+  .contact-email {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--ink); text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.25rem;
+    display: inline-block; margin-bottom: 3rem;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: var(--accent); }
+  .contact-meta { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.4);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.75rem; letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .contact-strip { flex-direction: column; gap: 0.5rem; padding: 1rem 1.5rem; font-size: 0.75rem; }
+    .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Siddhi Wadkar</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">BSc IT Graduate · Mumbai</p>
+    <h1 class="hero-name">Siddhi<br><em>Wadkar</em></h1>
+    <p class="hero-bio">Highly motivated and detail-oriented graduate with skills in web development, database management, and problem-solving. Passionate about creating efficient, user-focused solutions.</p>
+    <a href="mailto:siddhiwadkar027@gmail.com" class="hero-cta">Get in touch</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">2+</span>
+        <span class="stat-label">Internships</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Skills</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8.70</span>
+        <span class="stat-label">SGPA</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Languages</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-strip">
+  <span>📞 9869394574</span>
+  <span>✉ <a href="mailto:siddhiwadkar027@gmail.com">siddhiwadkar027@gmail.com</a></span>
+  <span>📍 Mulund, Mumbai</span>
+</div>
+
+<section id="skills">
+  <p class="section-label fade-in">What I bring</p>
+  <h2 class="section-title fade-in">Technical Skills</h2>
+  <div class="skills-grid fade-in">
+    <div class="skill-group">
+      <p class="skill-group-title">Web & Development</p>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C Programming</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Data & Analytics</p>
+      <div class="skill-tags">
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">MS Excel</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Creative & Marketing</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Reel Editing</span>
+        <span class="skill-tag">Content Planning</span>
+        <span class="skill-tag">Branding</span>
+        <span class="skill-tag">Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-label fade-in">Where I've worked</p>
+  <h2 class="section-title fade-in">Experience</h2>
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-date">Dec 2025 – Jan 2026</div>
+      <div>
+        <p class="exp-role">Intern</p>
+        <p class="exp-company">Imarticus Learning</p>
+        <p class="exp-desc">Worked with software and tools gaining practical industry experience. Built Power BI dashboards and data visuals at a medium level. Improved MySQL skills including data handling and writing queries. Attended workshops and training sessions to sharpen technical skills and understood real workplace workflows.</p>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-date">Sept – Dec 2025</div>
+      <div>
+        <p class="exp-role">Social Media Intern</p>
+        <p class="exp-company">Marketing Monk</p>
+        <p class="exp-desc">Assisted in creating and managing social media content for online platforms. Worked proactively in a remote environment, completing daily tasks responsibly. Gained hands-on experience in social media strategies, content planning, and online branding, while adapting to new marketing tools throughout the internship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <p class="section-label fade-in">Academic background</p>
+  <h2 class="section-title fade-in">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <p class="edu-year">2022 – 2025</p>
+      <p class="edu-degree">BSc Information Technology</p>
+      <p class="edu-school">KET'S V.G. Vaze College of Arts, Science & Commerce (Autonomous)</p>
+      <p class="edu-grade">8.70 SGPA · 6.63 CGPA</p>
+    </div>
+    <div class="edu-card fade-in">
+      <p class="edu-year">2020 – 2022</p>
+      <p class="edu-degree">Higher Secondary Certificate (HSC)</p>
+      <p class="edu-school">Wamanrao Muranjan Junior College of Science & Commerce</p>
+      <p class="edu-grade">60%</p>
+    </div>
+    <div class="edu-card fade-in">
+      <p class="edu-year">2016 – 2020</p>
+      <p class="edu-degree">Secondary School Certificate (SSC)</p>
+      <p class="edu-school">Holy Angels' High School & Jr. College</p>
+      <p class="edu-grade">73%</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-label fade-in">A little more</p>
+  <h2 class="section-title fade-in">About Me</h2>
+  <div class="about-grid fade-in">
+    <p class="about-text">I'm a BSc IT graduate from Mumbai with a strong foundation in web development, database management, and problem-solving. I enjoy building efficient, user-focused solutions and thrive in environments that challenge me to learn and grow. I'm quick to adapt to new tools and committed to continuous professional development.</p>
+    <div class="about-extras">
+      <div class="extra-item">
+        <p class="extra-label">Languages</p>
+        <p class="extra-value">English · Marathi · Hindi</p>
+      </div>
+      <div class="extra-item">
+        <p class="extra-label">Interests</p>
+        <p class="extra-value">Travelling · Trekking · Riding Bikes · Music · Food</p>
+      </div>
+      <div class="extra-item">
+        <p class="extra-label">Location</p>
+        <p class="extra-value">Mulund, Mumbai, Maharashtra</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label fade-in" style="justify-content: center;">Say hello</p>
+  <h2 class="section-title fade-in">Let's Connect</h2>
+  <a href="mailto:siddhiwadkar027@gmail.com" class="contact-email fade-in">siddhiwadkar027@gmail.com</a>
+  <p class="contact-meta fade-in">Mumbai, India · Available for opportunities</p>
+</section>
+
+<footer>
+  © 2026 Siddhi Wadkar · Designed with care
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
